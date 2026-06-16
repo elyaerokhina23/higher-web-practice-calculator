@@ -14,7 +14,7 @@ SPA-приложение для управления ежедневным бюд
 
 ## Репозиторий
 
-Ссылка на GitHub: добавьте ссылку на ваш репозиторий
+Ссылка на GitHub: https://github.com/elyaerokhina23/higher-web-practice-calculator
 
 ## Опубликованная версия
 
