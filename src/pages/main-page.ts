@@ -12,7 +12,7 @@ export function renderMainPage(): string {
 
   if (!budget) {
     return `
-      <main class="min-h-screen bg-gray-50 p-4">
+      <main class="min-h-screen bg-white p-4 sm:bg-gray-50">
         <section class="mx-auto max-w-[560px]">
           <p class="text-gray-900">Бюджет не найден</p>
         </section>
@@ -28,12 +28,14 @@ export function renderMainPage(): string {
   const latestTransactions = transactions.slice(0, 3);
 
   return `
-    <main class="min-h-screen bg-gray-50 p-4 sm:flex sm:justify-center sm:py-20">
-      <section class="w-full max-w-[560px] space-y-3">
-        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow">
+    <main class="min-h-screen bg-white p-4 sm:flex sm:justify-center sm:bg-gray-50 sm:py-20">
+      <section class="w-full max-w-[560px] space-y-6 sm:space-y-3">
+
+        <div class="bg-white sm:rounded-xl sm:border sm:border-gray-200 sm:p-6 sm:shadow">
           <div class="flex items-start justify-between gap-4">
             <div>
               <p class="text-base text-gray-500">Общий баланс</p>
+
               <p class="mt-1 text-3xl font-bold text-gray-900">
                 ${totalBalance} ₽
                 <span class="text-base font-normal text-gray-500">
@@ -47,7 +49,7 @@ export function renderMainPage(): string {
             </p>
           </div>
 
-          <div class="mt-5 grid grid-cols-2 gap-3">
+          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-1">
             <button
               id="reset-budget-button"
               class="rounded-lg border border-blue-500 px-4 py-3 font-medium text-blue-500 transition hover:bg-blue-50"
@@ -55,14 +57,15 @@ export function renderMainPage(): string {
               Изменить
             </button>
 
-            <button class="go-history-button rounded-lg border border-blue-500 px-4 py-3 font-medium text-blue-500 transition hover:bg-blue-50"
+            <button
+              class="go-history-button rounded-lg border border-blue-500 px-4 py-3 font-medium text-blue-500 transition hover:bg-blue-50 sm:hidden"
             >
-            История расходов
+              История расходов
             </button>
           </div>
         </div>
 
-        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow">
+        <div class="bg-white sm:rounded-xl sm:border sm:border-gray-200 sm:p-6 sm:shadow">
           <p class="text-lg text-gray-500">На сегодня доступно</p>
 
           <p class="mt-1 text-3xl font-bold">
@@ -96,7 +99,7 @@ export function renderMainPage(): string {
           </button>
         </div>
 
-        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow">
+        <div class="hidden rounded-xl border border-gray-200 bg-white p-6 shadow sm:block">
           <h2 class="text-2xl font-semibold text-gray-500">
             История расходов
           </h2>
@@ -130,9 +133,10 @@ export function renderMainPage(): string {
             }
           </div>
 
-          <button class="go-history-button mt-6 w-full rounded-lg border border-blue-500 px-4 py-3 font-medium text-blue-500 transition hover:bg-blue-50"
+          <button
+            class="go-history-button mt-6 w-full rounded-lg border border-blue-500 px-4 py-3 font-medium text-blue-500 transition hover:bg-blue-50"
           >
-          Смотреть всю историю
+            Смотреть всю историю
           </button>
         </div>
       </section>
